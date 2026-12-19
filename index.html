@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="LAUTO13 — La marketplace automobile.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>LAUTO13 — Marketplace auto</title>
+  <style>
+    :root{--ink:#101827;--muted:#667085;--line:#e6eaf0;--bg:#f5f7fb;--blue:#2563eb;--lime:#c8f169}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--ink);color:white;padding:18px 18px 22px;border-radius:0 0 24px 24px}
+    .top{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:auto}
+    .brand{font-weight:900;font-size:25px;letter-spacing:-1px}.brand span{color:var(--lime)}
+    .tag{font-size:11px;color:#cbd5e1;letter-spacing:1.6px;margin-top:2px}
+    .hero{max-width:900px;margin:26px auto 0}.hero h1{font-size:30px;line-height:1.08;margin:0 0 9px;max-width:520px}
+    .hero p{color:#cbd5e1;margin:0;font-size:14px}
+    main{max-width:900px;margin:0 auto;padding:18px}
+    .search{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;color:var(--ink)}
+    .search input:first-child{grid-column:1/-1}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+    button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:14px;background:var(--blue);color:white;cursor:pointer}
+    button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
+    h2{font-size:19px;margin:0}.count{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+    .car{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+    .car img{width:100%;height:155px;object-fit:cover;background:#e8edf5}
+    .carbody{padding:13px}.car h3{margin:0 0 5px;font-size:16px}.meta{font-size:12px;color:var(--muted)}
+    .price{font-weight:850;font-size:19px;margin-top:10px}.carfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .heart{background:#f1f5f9;color:#334155;padding:8px 10px}.pill{font-size:10px;background:#eff6ff;color:#1d4ed8;padding:5px 8px;border-radius:30px;font-weight:700}
+    .panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:18px}
+    .panel h2{margin-bottom:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .formgrid .wide{grid-column:1/-1}.hidden{display:none!important}
+    footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+    .notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+    @media(max-width:520px){.hero h1{font-size:27px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><div class="brand">LAUTO<span>13</span></div><div class="tag">LA MARKETPLACE AUTO</div></div>
+    <button class="secondary" id="publishTop">Déposer une annonce</button>
+  </div>
+  <div class="hero">
+    <h1>Trouvez votre prochaine voiture.</h1>
+    <p>Des annonces auto près de chez vous, simplement.</p>
+  </div>
+</header>
+<main>
+  <div class="search">
+    <input id="q" placeholder="Marque, modèle, mot-clé…">
+    <select id="brand"><option value="">Toutes les marques</option></select>
+    <select id="maxPrice"><option value="">Tous les prix</option><option value="5000">Jusqu'à 5 000 €</option><option value="10000">Jusqu'à 10 000 €</option><option value="20000">Jusqu'à 20 000 €</option><option value="30000">Jusqu'à 30 000 €</option></select>
+  </div>
+  <div class="actions">
+    <button id="searchBtn">Rechercher</button>
+    <button class="secondary" id="allBtn">Voir toutes les annonces</button>
+  </div>
+  <div class="sectionhead"><h2>Annonces récentes</h2><span class="count" id="count"></span></div>
+  <div class="grid" id="cars"></div>
+
+  <section class="panel" id="publish">
+    <h2>Déposer une annonce</h2>
+    <form id="adForm" class="formgrid">
+      <input name="title" placeholder="Titre (ex. Peugeot 208)" required>
+      <input name="brand" placeholder="Marque" required>
+      <input name="model" placeholder="Modèle">
+      <input name="year" type="number" placeholder="Année" min="1950" max="2035">
+      <input name="price" type="number" placeholder="Prix en €" required>
+      <input name="km" type="number" placeholder="Kilométrage">
+      <input name="city" placeholder="Ville">
+      <input name="image" class="wide" placeholder="Lien photo (facultatif, URL)">
+      <textarea name="description" class="wide" placeholder="Description du véhicule" rows="3"></textarea>
+      <button class="wide" type="submit">Publier l'annonce</button>
+    </form>
+    <p class="notice">Prototype de démonstration : les annonces ajoutées sont enregistrées uniquement dans ce navigateur. Aucun compte ni paiement réel n'est activé.</p>
+  </section>
+</main>
+<footer>© 2026 LAUTO13 · Prototype de démonstration</footer>
+<script>
+const demo = [
+ {id:1,title:"Peugeot 208 1.2 PureTech",brand:"Peugeot",year:2021,price:12990,km:42000,city:"Lyon",image:"https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=900&q=80",description:"Citadine en très bon état, entretien suivi."},
+ {id:2,title:"Renault Clio V TCe",brand:"Renault",year:2020,price:11490,km:51000,city:"Lille",image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80",description:"Véhicule propre et économique."},
+ {id:3,title:"Volkswagen Golf 7",brand:"Volkswagen",year:2018,price:15900,km:78000,city:"Bordeaux",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",description:"Bonne routière, contrôle technique à jour."},
+ {id:4,title:"Citroën C3 Feel",brand:"Citroën",year:2019,price:8990,km:63000,city:"Nantes",image:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",description:"Compacte pratique pour la ville."}
+];
+const stored = () => {try{return JSON.parse(localStorage.getItem("lauto13_ads")||"[]")}catch(e){return []}};
+let ads=[...demo,...stored()];
+const favs = new Set(JSON.parse(localStorage.getItem("lauto13_favs")||"[]"));
+const money=n=>Number(n).toLocaleString("fr-FR")+" €";
+function render(){
+ const q=document.querySelector("#q").value.toLowerCase(), b=document.querySelector("#brand").value, p=Number(document.querySelector("#maxPrice").value||0);
+ const list=ads.filter(a=>(!q||(a.title+" "+a.brand+" "+(a.model||"")).toLowerCase().includes(q))&&(!b||a.brand===b)&&(!p||Number(a.price)<=p));
+ document.querySelector("#count").textContent=list.length+" annonce(s)";
+ document.querySelector("#cars").innerHTML=list.map(a=>`<article class="car"><img src="${a.image||'icon.svg'}" alt="" onerror="this.src='icon.svg'"><div class="carbody"><span class="pill">${a.year||"Année NC"}</span><h3>${esc(a.title)}</h3><div class="meta">${esc(a.city||"France")} · ${a.km?Number(a.km).toLocaleString("fr-FR")+" km":"Kilométrage NC"}</div><div class="price">${money(a.price)}</div><div class="carfoot"><button class="secondary" onclick="details(${a.id})">Voir l'annonce</button><button class="heart" onclick="favorite(${a.id})">${favs.has(a.id)?"♥":"♡"}</button></div></div></article>`).join("")||"<p>Aucune annonce ne correspond à votre recherche.</p>";
+ const brands=[...new Set(ads.map(a=>a.brand).filter(Boolean))].sort(), select=document.querySelector("#brand"), val=select.value;
+ select.innerHTML='<option value="">Toutes les marques</option>'+brands.map(x=>`<option>${esc(x)}</option>`).join("");select.value=val;
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function details(id){const a=ads.find(x=>x.id===id);if(a)alert(a.title+"\\n"+money(a.price)+"\\n"+(a.description||"Aucune description."))}
+function favorite(id){favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("lauto13_favs",JSON.stringify([...favs]));render()}
+document.querySelector("#searchBtn").onclick=render;
+document.querySelector("#allBtn").onclick=()=>{document.querySelector("#q").value="";document.querySelector("#brand").value="";document.querySelector("#maxPrice").value="";render()};
+document.querySelector("#publishTop").onclick=()=>document.querySelector("#publish").scrollIntoView({behavior:"smooth"});
+document.querySelector("#adForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),a=Object.fromEntries(f.entries());a.id=Date.now();a.price=Number(a.price);a.km=Number(a.km)||0;a.year=Number(a.year)||"";a.image=a.image||"icon.svg";const mine=stored();mine.unshift(a);localStorage.setItem("lauto13_ads",JSON.stringify(mine));ads=[...demo,...mine];e.target.reset();render();alert("Annonce ajoutée sur cet appareil.");window.scrollTo({top:0,behavior:"smooth"})};
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
